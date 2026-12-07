@@ -77,8 +77,8 @@ function FindProxyForURL(url, host) {
   var google = ['*.google.co.jp', '*.google.com'];
   if (someMatch(shExpMatch, host, google)) return proxies.beef;
 
-  var aws = ['*.aws.amazon.com', '*.amazonaws.com', '*.cloudfront.net'];
-  if (someMatch(shExpMatch, host, aws)) return proxies.beef;
+  var aws = ['*.aws.amazon.com', '*.amazonaws.com', '*.cloudfront.net', '*sonic.com'];
+  if (someMatch(shExpMatch, host, aws)) return proxies.pork;
 
   var amazon = ['*.amazon.co.jp', '*.amazon.com'];
   if (someMatch(shExpMatch, host, amazon)) return proxies.veal;
