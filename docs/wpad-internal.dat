@@ -23,24 +23,23 @@ function isPrivate(host) {
 }
 
 var proxies = {
-  beef: 'SOCKS proxy.in.jsx.jp:8010',
-  pork: '',
-  chicken: 'SOCKS proxy.in.jsx.jp:11023',
-  mutton: 'PROXY proxy.jsx.jp:3128',
-  venison: 'PROXY proxy.us.jsx.jp:3128',
-  veal: 'PROXY proxy.jsx.jp:3128',
+  beef: 'SOCKS proxy.a.jsx.jp:8010',
+  pork: 'PROXY proxy.a.jsx.jp:8080',
+  chicken: 'SOCKS proxy.os.jsx.jp:11023',
+  mutton: 'PROXY proxy.us.jsx.jp:3128',
+  venison: 'PROXY proxy.dark.jsx.jp:3128',
+  veal: 'PROXY proxy.os.jsx.jp:443',
   deny: 'SOCKS 127.0.0.9:9',
 };
 
 function FindProxyForURL(url, host) {
   var fish = [
-    ['172.16.176.0', '255.255.255.0'],
-    ['172.16.150.0', '255.255.255.0'],
-    ['172.16.128.0', '255.255.255.0'],
+    ['172.16.128.0', '255.255.128.0'],
   ];
   if (someMatch(isInNet, host, fish)) return proxies.beef;
 
   var external = [
+    'ba*.pe*-av*.co.jp',
     '*.next*ure.jp',
     'ni*bo.jp',
     '*.ni*bo.jp',
@@ -50,7 +49,7 @@ function FindProxyForURL(url, host) {
     '*.s3-ap-northeast-1.amazonaws.com',
     '*.cloudfront.net',
   ];
-  if (someMatch(isInNet, host, external)) return proxies.beef;
+  if (someMatch(shExpMatch, host, external)) return proxies.beef;
 
   if (isPrivate(host)) return 'DIRECT';
 
@@ -78,11 +77,14 @@ function FindProxyForURL(url, host) {
   var google = ['*.google.co.jp', '*.google.com'];
   if (someMatch(shExpMatch, host, google)) return proxies.beef;
 
-  var aws = ['*.aws.amazon.com', '*.amazonaws.com', '*.cloudfront.net'];
-  if (someMatch(shExpMatch, host, aws)) return proxies.beef;
+  var aws = ['*.aws.amazon.com', '*.amazonaws.com', '*.cloudfront.net', '*sonic.com'];
+  if (someMatch(shExpMatch, host, aws)) return proxies.pork;
 
   var amazon = ['*.amazon.co.jp', '*.amazon.com'];
-  if (someMatch(shExpMatch, host, amazon)) return proxies.mutton;
+  if (someMatch(shExpMatch, host, amazon)) return proxies.veal;
+
+  var quest = ['*.quest', '*.strategy*.com'];
+  if (someMatch(shExpMatch, host, quest)) return proxies.venison;
 
   var ads = [
     'cu-ad.tbs.co.jp',
@@ -114,5 +116,5 @@ function FindProxyForURL(url, host) {
   ];
   if (someMatch(shExpMatch, host, ads)) return proxies.mutton;
 
-  return proxies.mutton + '; DIRECT';
+  return proxies.veal + '; DIRECT';
 }
