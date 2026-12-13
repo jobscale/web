@@ -23,9 +23,9 @@ function isPrivate(host) {
 }
 
 var proxies = {
-  beef: 'SOCKS proxy.in.jsx.jp:8010',
-  pork: 'PROXY proxy.in.jsx.jp:8080',
-  chicken: 'SOCKS proxy.in.jsx.jp:11023',
+  beef: 'SOCKS proxy.a.jsx.jp:8010',
+  pork: 'PROXY proxy.a.jsx.jp:8080',
+  chicken: 'SOCKS proxy.a.jsx.jp:11023',
   mutton: 'PROXY proxy.jsx.jp:3128',
   venison: 'PROXY proxy.us.jsx.jp:3128',
   veal: 'PROXY proxy.os.jsx.jp:443',
